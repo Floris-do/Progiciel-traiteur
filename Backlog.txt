@@ -1,0 +1,452 @@
+BACKLOG - PROGICIEL TRAITEUR
+Priorités : Haute / Normale / Basse
+
+
+=====================================================================
+EPIC 1 - Accès et compte                              [Priorité : Haute]
+Description : réserver l'interface au traiteur et gérer son compte.
+=====================================================================
+
+US 1.1 - Se connecter                                 [Haute]
+En tant que traiteur, je veux me connecter avec mon identifiant ou mon e-mail et un mot de passe afin de protéger les données de mon entreprise.
+Critères d'acceptation :
+  - Des identifiants corrects ouvrent l'interface.
+  - Des identifiants incorrects affichent un message d'erreur.
+  - Le mot de passe peut être affiché ou masqué.
+  - Aucune page de gestion n'est accessible sans connexion.
+Tâches :
+  - T1.1.1 [Haute] Formulaire de connexion
+      Afficher un champ « Identifiant ou e-mail », un champ mot de passe masqué, un bouton « Se connecter » et un accès à la création de compte.
+  - T1.1.2 [Haute] Vérification des identifiants
+      Comparer la saisie au compte enregistré et ouvrir le tableau des commandes si elle est correcte.
+  - T1.1.3 [Haute] Message d'erreur de connexion
+      Signaler un champ vide ou des identifiants incorrects, sans préciser lequel des deux est faux.
+  - T1.1.4 [Haute] Protection des pages
+      Renvoyer vers l'écran de connexion toute personne non connectée qui ouvre une page.
+  - T1.1.5 [Normale] Affichage du mot de passe
+      Afficher ou masquer le mot de passe avec un bouton en forme de cadenas.
+
+US 1.2 - Créer un compte                              [Haute]
+En tant que traiteur, je veux créer un compte avec un identifiant, un e-mail et un mot de passe afin d'accéder à mon interface.
+Critères d'acceptation :
+  - Un compte ne peut être créé que si aucun compte n'existe encore.
+  - L'identifiant, l'e-mail et le mot de passe sont obligatoires.
+  - Une saisie incorrecte affiche un message d'erreur.
+  - Après la création, le traiteur revient sur l'écran de connexion.
+Tâches :
+  - T1.2.1 [Haute] Formulaire de création
+      Proposer les champs identifiant, e-mail et mot de passe, le bouton « Créer le compte » et un retour vers la connexion.
+  - T1.2.2 [Haute] Contrôle de la saisie
+      Vérifier les champs obligatoires et le format de l'e-mail.
+  - T1.2.3 [Haute] Enregistrement du compte
+      Enregistrer le compte avec un mot de passe protégé, confirmer la création et renvoyer vers l'écran de connexion.
+  - T1.2.4 [Haute] Blocage d'un second compte
+      Si un compte existe déjà, refuser la création et l'expliquer par un message.
+
+US 1.3 - Se déconnecter                               [Normale]
+En tant que traiteur, je veux me déconnecter afin que personne d'autre n'utilise mon accès.
+Critères d'acceptation :
+  - La déconnexion renvoie à l'écran de connexion.
+  - Les pages ne sont plus accessibles ensuite.
+Tâches :
+  - T1.3.1 [Normale] Bouton de déconnexion
+      Afficher un bouton « Se déconnecter » sur la page Compte.
+  - T1.3.2 [Normale] Fermeture de la session
+      Au clic, fermer la session, revenir à la connexion et bloquer le retour aux pages précédentes.
+
+US 1.4 - Naviguer et accéder à mon compte             [Haute]
+En tant que traiteur, je veux une navigation et une page Compte afin d'atteindre rapidement chaque fonction.
+Critères d'acceptation :
+  - La navigation donne accès aux commandes, aux livraisons, à la carte et au compte.
+  - La page Compte donne accès à la liste des commandes, à l'historique, aux statistiques et à la gestion des stocks.
+Tâches :
+  - T1.4.1 [Haute] Navigation par icônes
+      Afficher quatre icônes (liste, vélo, couverts, silhouette), avec la page active mise en évidence et le nom de chaque icône disponible au survol.
+  - T1.4.2 [Haute] Accès depuis la page Compte
+      Proposer les quatre accès : liste des commandes, historique, statistiques et stocks.
+  - T1.4.3 [Normale] Retour à la page Compte
+      Proposer un retour « Mon compte » sur l'historique, les statistiques et les stocks.
+
+US 1.5 - Modifier mes informations de connexion       [Normale]
+En tant que traiteur, je veux modifier mon identifiant, mon e-mail ou mon mot de passe afin de garder mon compte à jour.
+Critères d'acceptation :
+  - Chaque information se modifie séparément, directement dans son champ.
+  - Le mot de passe n'est jamais affiché en clair sur la page Compte.
+  - Une saisie incorrecte affiche un message d'erreur.
+Tâches :
+  - T1.5.1 [Normale] Affichage des informations
+      Montrer l'identifiant, l'e-mail et le mot de passe masqué, avec un bouton « Modifier » pour chacun ; au clic, le champ devient modifiable et le bouton devient « Enregistrer ».
+  - T1.5.2 [Normale] Contrôle des modifications
+      Refuser un champ vide ou un e-mail mal formé.
+  - T1.5.3 [Normale] Enregistrement
+      Au clic sur « Enregistrer », enregistrer la modification, la confirmer à l'écran et remettre le bouton « Modifier ».
+
+US 1.6 - Supprimer un compte                          [Basse]
+En tant que traiteur, je veux supprimer un compte afin de retirer un accès devenu inutile.
+Critères d'acceptation :
+  - Un avertissement demande confirmation avant la suppression.
+  - La suppression renvoie à l'écran de connexion.
+  - Les commandes enregistrées sont conservées.
+Tâches :
+  - T1.6.1 [Basse] Bouton de suppression
+      Afficher « Supprimer le compte » sur la page Compte, à l'écart de la déconnexion.
+  - T1.6.2 [Basse] Fenêtre d'avertissement
+      Prévenir que l'action est définitive, avec les choix confirmer ou annuler.
+  - T1.6.3 [Basse] Suppression du compte
+      Supprimer le compte, fermer la session et revenir à la connexion.
+
+
+=====================================================================
+EPIC 2 - Suivi des commandes                          [Priorité : Haute]
+Description : valider les commandes reçues, les consulter et faire avancer leur statut.
+=====================================================================
+
+US 2.1 - Voir les commandes en cours                  [Haute]
+En tant que traiteur, je veux voir les commandes en cours classées par statut afin de savoir ce que je dois traiter.
+Critères d'acceptation :
+  - Quatre colonnes : A valider (gris), A préparer (vert), A livrer (orange), En livraison (rouge).
+  - Les commandes livrées ou annulées disparaissent automatiquement du tableau et restent consultables dans l'historique.
+  - Aucune commande ne peut être créée ou supprimée.
+Tâches :
+  - T2.1.1 [Haute] Tableau des commandes
+      Afficher les commandes non livrées et non annulées dans la colonne de leur statut (la colonne A livrer s'affiche sous la colonne A préparer).
+  - T2.1.2 [Haute] Carte d'une commande
+      Montrer le numéro et l'heure utile : livraison prévue (A valider, A préparer), mise à disposition (A livrer) ou arrivée prévue (En livraison) selon la colonne.
+  - T2.1.3 [Haute] Compteurs
+      Afficher le nombre de commandes de chaque colonne et le total restant (« 12 restantes »).
+  - T2.1.4 [Haute] Liste vide
+      Afficher un message lorsqu'aucune commande n'est en cours.
+
+US 2.2 - Consulter le détail d'une commande           [Haute]
+En tant que traiteur, je veux consulter le détail d'une commande afin d'avoir toutes les informations utiles.
+Critères d'acceptation :
+  - Le détail présente trois blocs : commande, client et livreur.
+  - Les notes du client (précisions sur la commande) sont visibles.
+  - Un bouton « Voir le client » ouvre une fenêtre avec ses coordonnées et sa note.
+  - Une barre en bas indique l'étape en cours.
+  - Le détail s'adapte au statut de la commande (A valider, A préparer, A livrer, En
+    livraison, Livré).
+Tâches :
+  - T2.2.1 [Haute] En-tête de la commande
+      Afficher le numéro, l'heure de la commande, l'heure de livraison, le nom du client et le statut.
+  - T2.2.2 [Haute] Plats commandés
+      Lister chaque plat avec sa quantité et son prix, puis le total ; la colonne « Mis » apparaît à partir de « A préparer ».
+  - T2.2.3 [Haute] Coordonnées du client
+      Afficher le nom, la société, l'e-mail, le téléphone et l'adresse de livraison dans le bloc client.
+  - T2.2.4 [Normale] Notes du client
+      Afficher les précisions laissées par le client.
+  - T2.2.5 [Normale] Barre des étapes
+      Montrer en bas du détail l'étape en cours, avec sa couleur.
+  - T2.2.6 [Normale] Retour aux commandes
+      Proposer un retour vers le tableau des commandes.
+  - T2.2.7 [Haute] Ouverture du détail
+      Au clic sur une commande du tableau ou de l'historique, ouvrir son détail.
+  - T2.2.8 [Normale] Fenêtre du client
+      Au clic sur « Voir le client », ouvrir une fenêtre avec l'e-mail, le téléphone, l'adresse et la note laissée par le client, que l'on ferme avec le bouton ×.
+
+US 2.3 - Changer le statut d'une commande             [Haute]
+En tant que traiteur, je veux changer le statut avec un bouton d'action afin de suivre l'avancement.
+Critères d'acceptation :
+  - Le statut suit l'ordre : A valider, A préparer, A livrer, En livraison, Livré.
+  - Le passage de « A valider » à « A préparer » se fait par la validation de la commande (US 2.6).
+  - Une commande passe « A livrer » (bouton « Prête ») seulement si tous ses plats sont cochés « Mis ».
+  - « A préparer » est l'unique étape de préparation (pas d'étape « en préparation »).
+  - Elle passe « En livraison » (bouton « Démarrer la livraison ») seulement si un livreur lui est attribué.
+  - Le statut, le bouton d'action et la barre prennent la couleur de l'étape : gris, vert, orange, rouge, bleu.
+  - Le changement est conservé.
+Tâches :
+  - T2.3.1 [Haute] Bouton d'action
+      Présenter l'action possible comme un bouton : « Prête » (A préparer), « Démarrer la livraison » (A livrer), puis le bouton de fin de livraison (En livraison).
+  - T2.3.2 [Haute] Passage au statut suivant
+      Au clic, passer à l'étape suivante : « A préparer » à « A livrer », « A livrer » à « En livraison » (si un livreur est attribué), puis « En livraison » à « Livré ».
+  - T2.3.3 [Haute] Enregistrement du statut
+      Conserver le nouveau statut après actualisation de la page.
+  - T2.3.4 [Haute] Mise à jour à l'écran
+      Remplacer l'étape précédente par la nouvelle ; ne plus proposer de changement après « Livré ».
+  - T2.3.5 [Haute] Blocage du changement de statut
+      Expliquer par un message qu'il manque des plats à cocher ou qu'un livreur doit être attribué.
+
+US 2.4 - Consulter l'historique des commandes         [Normale]
+En tant que traiteur, je veux consulter toutes les commandes passées afin de les retrouver.
+Critères d'acceptation :
+  - Toutes les commandes restent enregistrées et consultables, y compris les commandes annulées.
+  - La liste reste simple, sans le détail des plats.
+  - Un clic sur une commande ouvre son détail.
+Tâches :
+  - T2.4.1 [Normale] Liste de l'historique
+      Afficher toutes les commandes enregistrées, de la plus récente à la plus ancienne.
+  - T2.4.2 [Normale] Informations d'une ligne
+      Montrer le numéro, la date, le client, le montant et le statut coloré (« Annulée » pour une commande annulée).
+  - T2.4.3 [Normale] Accès au détail
+      Au clic sur une ligne, ouvrir le détail de la commande.
+
+US 2.5 - Valider ou annuler une nouvelle commande     [Haute]
+En tant que traiteur, je veux valider ou annuler une commande qui vient d'arriver afin de décider si je la prépare.
+Critères d'acceptation :
+  - Une commande reçue arrive au statut « A valider ».
+  - L'écran de validation présente le détail de la commande, sans la colonne « Mis ».
+  - Un bandeau signale les plats en stock faible ou épuisés de la commande.
+  - « Valider la commande » passe la commande « A préparer » et renvoie au tableau.
+  - « Annuler la commande » annule la commande, la retire du tableau et la garde dans l'historique.
+  - Un avertissement demande confirmation avant l'annulation.
+Tâches :
+  - T2.5.1 [Haute] Écran de validation
+      Afficher le détail d'une commande « A valider » avec les boutons « Valider la commande » et « Annuler la commande ».
+  - T2.5.2 [Haute] Validation de la commande
+      Passer la commande « A préparer » sans toucher au stock, puis revenir au tableau des commandes.
+  - T2.5.3 [Haute] Annulation de la commande
+      Marquer la commande « Annulée », la retirer du tableau et revenir au tableau des commandes.
+  - T2.5.4 [Normale] Fenêtre d'avertissement
+      Prévenir avant l'annulation, avec les choix confirmer ou annuler.
+  - T2.5.5 [Normale] Commande annulée dans l'historique
+      Garder la commande annulée dans l'historique, sans la compter dans les statistiques.
+
+
+=====================================================================
+EPIC 3 - Suivi des livraisons                         [Priorité : Haute]
+Description : suivre les livreurs et leur attribuer les commandes.
+=====================================================================
+
+US 3.1 - Voir la liste des livreurs                   [Haute]
+En tant que traiteur, je veux voir mes livreurs et leur situation afin de savoir qui est disponible.
+Critères d'acceptation :
+  - Les livreurs en attente sont en haut, puis les livreurs en livraison.
+  - Chaque livreur indique son nom, son moyen de transport et sa situation.
+Tâches :
+  - T3.1.1 [Haute] Livreurs en attente
+      Lister en premier les livreurs disponibles, avec leur nombre.
+  - T3.1.2 [Haute] Livreurs en livraison
+      Lister ensuite les livreurs partis, avec le numéro de commande et l'heure d'arrivée.
+  - T3.1.3 [Normale] Liste vide
+      Afficher un message lorsqu'un des deux groupes est vide.
+
+US 3.2 - Attribuer une commande à un livreur          [Haute]
+En tant que traiteur, je veux attribuer une commande à un livreur en attente afin d'organiser les livraisons.
+Critères d'acceptation :
+  - Depuis la page Livraisons, seules les commandes « A livrer » non attribuées sont proposées au livreur choisi.
+  - Depuis le détail d'une commande, le traiteur choisit un livreur disponible, dès l'étape « A valider ».
+  - Après attribution, la commande garde son étape : elle passe « En livraison », avec son livreur, quand le traiteur clique sur « Démarrer la livraison ».
+  - Le livreur redevient disponible quand la commande est « Livré ».
+Tâches :
+  - T3.2.1 [Haute] Choix de la commande
+      Ouvrir la liste des commandes à livrer et en sélectionner une.
+  - T3.2.2 [Haute] Confirmation ou annulation
+      Proposer « Attribuer » et « Annuler » ; signaler qu'aucune commande n'est choisie.
+  - T3.2.3 [Haute] Enregistrement de l'attribution
+      Associer le livreur à la commande sans changer son étape, et mettre à jour le détail de la commande et la page Livraisons.
+  - T3.2.4 [Haute] Choix du livreur depuis une commande
+      Au clic sur « Choisir un livreur » dans le détail, ouvrir une fenêtre listant les livreurs disponibles, avec « Valider le livreur » et « Annuler ».
+
+US 3.3 - Consulter le profil d'un livreur             [Normale]
+En tant que traiteur, je veux consulter le profil d'un livreur afin de le suivre et de le contacter.
+Critères d'acceptation :
+  - Le profil indique l'identité, la zone, le moyen de transport et la commande en cours.
+  - Il permet d'appeler le livreur ou de lui envoyer un SMS.
+  - Il situe le livreur sur une carte avec l'arrivée estimée.
+  - Il s'ouvre dans une fenêtre que l'on ferme avec ×, depuis la page Livraisons comme
+    depuis le détail d'une commande.
+Tâches :
+  - T3.3.1 [Normale] Informations du livreur
+      Afficher la photo, le nom, le prénom, l'âge, la zone, la situation, le moyen de transport et la commande en cours.
+  - T3.3.2 [Normale] Contact
+      Afficher le téléphone, un bouton « Appeler » et un message SMS à envoyer.
+  - T3.3.3 [Basse] Localisation
+      Afficher la position, la destination et l'arrivée estimée.
+  - T3.3.4 [Normale] Ouverture du profil
+      Au clic sur « Voir le livreur » (liste des livreurs ou détail d'une commande), ouvrir son profil dans une fenêtre fermable avec le bouton ×.
+
+US 3.4 - Voir la livraison sur le détail d'une commande   [Haute]
+En tant que traiteur, je veux voir le livreur sur le détail d'une commande afin de savoir où en est la livraison.
+Critères d'acceptation :
+  - Le bloc indique le livreur, sa photo, son moyen de transport, la durée du trajet et l'heure d'arrivée.
+  - Une information non disponible est signalée comme telle.
+  - Sans livreur, le bloc propose « Choisir un livreur ».
+  - Quand la commande est « En livraison », une ligne d'avancée situe le livreur entre son départ et son arrivée.
+Tâches :
+  - T3.4.1 [Haute] Bloc livreur
+      Afficher les informations du livreur associé à la commande, avec un bouton « Voir le livreur », ou « Aucun livreur affecté » et « Choisir un livreur » s'il n'y en a pas.
+  - T3.4.2 [Normale] Informations manquantes
+      Écrire « Non renseigné » lorsqu'une information n'est pas disponible.
+  - T3.4.3 [Normale] Avancée de la livraison
+      Sous la barre des étapes d'une commande « En livraison », afficher l'heure de départ, l'arrivée prévue et la position du livreur sur une ligne de progression.
+
+
+=====================================================================
+EPIC 4 - Gestion de la carte                          [Priorité : Haute]
+Description : tenir à jour les plats proposés.
+=====================================================================
+
+US 4.1 - Consulter la carte                           [Haute]
+En tant que traiteur, je veux voir mes plats par catégorie afin de contrôler mon offre.
+Critères d'acceptation :
+  - Les plats sont groupés : plats préparés, boissons, pizzas.
+  - Chaque plat indique son nom, son prix, sa photo et sa disponibilité.
+  - Un clic sur un plat montre aussi sa description et ses allergènes.
+Tâches :
+  - T4.1.1 [Haute] Plats par catégorie
+      Afficher les plats regroupés sous le nom de leur catégorie.
+  - T4.1.2 [Haute] Vignette d'un plat
+      Montrer la photo, le nom, le prix, la disponibilité et les boutons « Modifier » et « Supprimer ».
+  - T4.1.3 [Haute] Fiche détaillée
+      Ouvrir une fenêtre avec toutes les informations du plat, que l'on peut fermer.
+
+US 4.2 - Ajouter un plat                              [Haute]
+En tant que traiteur, je veux ajouter un plat afin de faire évoluer ma carte.
+Critères d'acceptation :
+  - Nom, catégorie et prix sont obligatoires.
+  - Photo, description, allergènes et disponibilité peuvent être renseignés.
+  - Le plat ajouté apparaît dans la carte.
+Tâches :
+  - T4.2.1 [Haute] Formulaire d'ajout
+      Proposer les champs dans une fenêtre, avec « Annuler » et « Ajouter le plat ».
+  - T4.2.2 [Normale] Photo du plat
+      Permettre de choisir une image et refuser les fichiers qui n'en sont pas.
+  - T4.2.3 [Haute] Contrôle de la saisie
+      Exiger le nom, la catégorie et un prix positif, avec un message sur le champ en erreur.
+  - T4.2.4 [Haute] Enregistrement du plat
+      Enregistrer le plat, confirmer l'ajout et l'afficher dans la carte.
+
+US 4.3 - Modifier un plat                             [Haute]
+En tant que traiteur, je veux modifier un plat et sa disponibilité afin que la carte reste exacte.
+Critères d'acceptation :
+  - Toutes les informations du plat sont modifiables.
+  - La disponibilité peut être activée ou désactivée.
+Tâches :
+  - T4.3.1 [Haute] Formulaire prérempli
+      Ouvrir la modification avec les informations actuelles du plat.
+  - T4.3.2 [Haute] Enregistrement des modifications
+      Contrôler puis enregistrer les changements, ou annuler sans rien modifier.
+  - T4.3.3 [Haute] Changement de disponibilité
+      Rendre le plat visible ou masqué avec un interrupteur.
+
+US 4.4 - Supprimer un plat                            [Normale]
+En tant que traiteur, je veux supprimer un plat afin de ne plus le proposer.
+Critères d'acceptation :
+  - Un avertissement demande confirmation avant la suppression.
+  - Le plat disparaît de la carte mais reste visible dans les anciennes commandes.
+Tâches :
+  - T4.4.1 [Normale] Bouton de suppression
+      Proposer « Supprimer » sur chaque plat et sur sa fiche.
+  - T4.4.2 [Normale] Fenêtre d'avertissement
+      Rappeler le nom du plat, avec les choix confirmer ou annuler.
+  - T4.4.3 [Normale] Conservation dans l'historique
+      Retirer le plat de la carte sans l'effacer des anciennes commandes.
+
+
+=====================================================================
+EPIC 5 - Stock des plats                              [Priorité : Haute]
+Description : suivre les plats préparés à l'avance et apportés au local.
+=====================================================================
+
+US 5.1 - Ajouter les plats apportés au stock          [Haute]
+En tant que traiteur, je veux ajouter la quantité de chaque plat apporté le matin au stock restant afin de connaître mon stock.
+Critères d'acceptation :
+  - Une quantité à ajouter est saisie par plat.
+  - La quantité saisie s'ajoute au stock restant de la veille ; le stock n'est pas remis à zéro chaque jour.
+  - Les quantités négatives sont refusées.
+Tâches :
+  - T5.1.1 [Haute] Écran de gestion des stocks
+      Lister les plats avec leur catégorie, leur stock restant et leur état.
+  - T5.1.2 [Haute] Saisie des quantités à ajouter
+      Saisir la quantité apportée (0 par défaut) au clavier ou avec les boutons « - » et « + ».
+  - T5.1.3 [Haute] Contrôle des quantités
+      N'accepter que des nombres entiers positifs ou nuls, avec un message d'erreur.
+  - T5.1.4 [Haute] Ajout au stock
+      Ajouter les quantités saisies au stock restant, mettre à jour l'affichage et confirmer à l'écran.
+
+US 5.2 - Valider les plats mis dans une commande      [Haute]
+En tant que traiteur, je veux cocher les plats mis dans une commande afin que le stock se mette à jour.
+Critères d'acceptation :
+  - La quantité commandée d'un plat coché est retirée du stock.
+  - Décocher un plat remet la quantité dans le stock, tant que la commande est « A préparer ».
+  - Un même plat ne peut pas être décompté deux fois.
+  - Un plat dont le stock est insuffisant ne peut pas être coché.
+Tâches :
+  - T5.2.1 [Haute] Cases à cocher
+      Afficher une case « Mis » pour chaque plat du détail de la commande, à partir de « A préparer ».
+  - T5.2.2 [Haute] Contrôle du stock
+      Refuser de cocher si le stock est insuffisant et l'expliquer par un message.
+  - T5.2.3 [Haute] Déduction du stock
+      Au cochage, retirer la quantité du stock et enregistrer la case cochée.
+  - T5.2.4 [Haute] Annulation d'un cochage
+      Au décochage, remettre la quantité dans le stock et enregistrer la case décochée.
+
+US 5.3 - Être alerté d'un stock faible                [Normale]
+En tant que traiteur, je veux une alerte quand un plat est presque épuisé afin d'anticiper la rupture.
+Critères d'acceptation :
+  - L'alerte nomme le plat et la quantité restante.
+  - Elle apparaît sous un seuil défini.
+  - Elle est aussi visible dans la commande concernée, dès sa validation.
+Tâches :
+  - T5.3.1 [Normale] Seuil de stock faible
+      Appliquer un seuil à partir duquel un plat est considéré comme presque épuisé.
+  - T5.3.2 [Normale] Bandeau d'alerte
+      Afficher en haut de la page les plats en stock faible ou épuisés.
+  - T5.3.3 [Normale] État de chaque plat
+      Indiquer « Disponible », « Stock faible » ou « Épuisé ».
+  - T5.3.4 [Normale] Alerte dans la commande
+      Sur l'écran de validation et sur le détail d'une commande « A préparer », afficher un bandeau « Stock faible : plat (n restants) · Épuisé : plat » et un triangle d'alerte devant chaque plat concerné de la commande.
+
+
+=====================================================================
+EPIC 6 - Statistiques                                 [Priorité : Normale]
+Description : suivre l'activité de l'entreprise.
+=====================================================================
+
+US 6.1 - Suivre le chiffre d'affaires                 [Normale]
+En tant que traiteur, je veux voir mon CA par jour et par mois afin de suivre mon activité.
+Critères d'acceptation :
+  - Les montants correspondent aux commandes enregistrées, hors commandes annulées.
+  - Le CA est présenté sous forme de graphiques dynamiques.
+Tâches :
+  - T6.1.1 [Normale] Indicateurs
+      Afficher le CA du jour, le CA du mois et le nombre de commandes du mois.
+  - T6.1.2 [Normale] Graphique du CA par jour
+      Représenter le CA jour par jour, avec la valeur visible au survol.
+  - T6.1.3 [Normale] Graphique du CA par mois
+      Représenter le CA mois par mois, avec la valeur visible au survol.
+
+US 6.2 - Connaître les plats les plus commandés       [Normale]
+En tant que traiteur, je veux voir les plats les plus commandés afin d'adapter ma carte.
+Critères d'acceptation :
+  - Les plats sont classés par quantité commandée.
+  - Le produit numéro 1 est mis en avant.
+  - Les commandes annulées ne sont pas comptées.
+Tâches :
+  - T6.2.1 [Normale] Quantités vendues par plat
+      Additionner les quantités commandées de chaque plat.
+  - T6.2.2 [Normale] Graphique des meilleures ventes
+      Afficher les plats classés du plus commandé au moins commandé.
+  - T6.2.3 [Basse] Produit numéro 1
+      Afficher le nom du plat le plus commandé parmi les indicateurs.
+
+US 6.3 - Connaître le panier moyen                    [Basse]
+En tant que traiteur, je veux voir le panier moyen afin de connaître la valeur d'une commande type.
+Critères d'acceptation :
+  - Le panier moyen est le CA divisé par le nombre de commandes, hors commandes annulées.
+Tâches :
+  - T6.3.1 [Basse] Calcul du panier moyen
+      Diviser le CA par le nombre de commandes ; afficher 0 s'il n'y en a aucune.
+  - T6.3.2 [Basse] Affichage du panier moyen
+      Présenter la valeur en euros sur la page des statistiques.
+
+
+=====================================================================
+EPIC 7 - Ergonomie                                    [Priorité : Basse]
+Description : une interface simple, adaptée à différents écrans.
+=====================================================================
+
+US 7.1 - Utiliser l'interface sur différents écrans   [Basse]
+En tant que traiteur, je veux une interface adaptée à mon écran afin de l'utiliser facilement au local.
+Critères d'acceptation :
+  - Les pages restent lisibles sur ordinateur, tablette et téléphone.
+  - Les changements à l'écran sont signalés par des animations simples.
+Tâches :
+  - T7.1.1 [Basse] Affichage sur ordinateur et tablette
+      Adapter la navigation, les listes et les formulaires à la largeur de l'écran.
+  - T7.1.2 [Basse] Affichage sur téléphone
+      Empiler les contenus et garder des boutons faciles à toucher.
+  - T7.1.3 [Basse] Animation des statuts
+      Animer brièvement le changement de statut d'une commande.
+  - T7.1.4 [Basse] Animation des alertes
+      Faire apparaître les alertes de stock de façon visible mais discrète.
