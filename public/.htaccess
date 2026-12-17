@@ -1,0 +1,6 @@
+RewriteEngine On
+
+# Si l'URL n'est pas un vrai fichier ou dossier (css, js, img...), on envoie vers index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
